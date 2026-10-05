@@ -1,0 +1,61 @@
+<Window x:Class="ScreenRegionOcr.UI.RegionSelectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Select region"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        WindowStartupLocation="Manual"
+        FocusManager.FocusedElement="{Binding ElementName=Root}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Cursor="Cross">
+
+    <Grid x:Name="Root" Background="#66000000">
+
+        <!-- Frozen snapshot of the desktop, shown dimmed behind the selection. -->
+        <Image x:Name="BackgroundImage"
+               Stretch="None"
+               SnapsToDevicePixels="True"
+               Visibility="Collapsed" />
+
+        <Grid x:Name="HudLayer" IsHitTestVisible="False">
+            <Border VerticalAlignment="Top"
+                    HorizontalAlignment="Center"
+                    Margin="0,48,0,0"
+                    Padding="18,10"
+                    CornerRadius="6"
+                    Background="#E6202020">
+                <TextBlock Foreground="#F0F0F0"
+                           FontFamily="Segoe UI"
+                           FontSize="15"
+                           Text="Drag to select a region   •   Esc or right click to cancel" />
+            </Border>
+
+            <Border x:Name="SizeBadge"
+                    Visibility="Collapsed"
+                    Padding="8,4"
+                    CornerRadius="4"
+                    Background="#E6202020">
+                <TextBlock x:Name="SizeText"
+                           Foreground="#FFFFFF"
+                           FontFamily="Consolas"
+                           FontSize="12" />
+            </Border>
+        </Grid>
+
+        <!-- Dimming layer with the selected rectangle punched out. -->
+        <Path x:Name="ScrimPath" Fill="#99000000" />
+
+        <!-- Selection border drawn on top. -->
+        <Rectangle x:Name="SelectionBorder"
+                   Stroke="#3B82F6"
+                   StrokeThickness="2"
+                   Visibility="Collapsed"
+                   IsHitTestVisible="False" />
+
+    </Grid>
+</Window>
