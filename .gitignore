@@ -1,9 +1,38 @@
+## Build output
 bin/
 obj/
+artifacts/
+publish/
+out/
+
+## IDE / editor
+.vs/
+.vscode/
+.idea/
 *.user
 *.suo
-.vs/
-.idea/
+*.sln.docstates
+
+## NuGet
+*.nupkg
+*.snupkg
+
+## OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+## Test
 TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+## Pretrained model files (downloaded, not committed)
 *.traineddata
-artifacts/
+
+## Misc
+*.log
+*.bak
+*.tmp
